@@ -1,0 +1,52 @@
+
+{% block title %}My Cart{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+  <h1>🛒 My Cart</h1>
+
+  {% if items %}
+  <form method="POST" action="{{ url_for('update_cart') }}">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td class="product-name">{{ item.product.name }}</td>
+          <td>
+            <input 
+              type="number" 
+              name="qty_{{ item.product.id }}" 
+              value="{{ item.qty }}" 
+              min="1" 
+              class="qty-input"
+            >
+          </td>
+          <td>₱{{ '%.2f'|format(item.product.price) }}</td>
+          <td>₱{{ '%.2f'|format(item.subtotal) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <p class="total">Total: <strong>₱{{ '%.2f'|format(total) }}</strong></p>
+      <div class="cart-actions">
+        <button type="submit" class="btn update-btn">Update Cart</button>
+        <a href="{{ url_for('checkout') }}" class="btn checkout-btn">Proceed to Checkout</a>
+        <a href="{{ url_for('clear_cart') }}" class="btn clear-btn">Clear Cart</a>
+      </div>
+    </div>
+  </form>
+  {% else %}
+  <p class="empty-cart">Your cart is empty 😢</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <h2>Create Account</h2>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash">
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="input-group">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn">Register</button> 
+        </form>
+
+        <p class="switch-link">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+</div>
+
+<style>
+/* Consolidated CSS for both pages (using the Login/Pink styling) */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+    background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center/cover;
+}
+.auth-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 2rem 3rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+.auth-box h2 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+.input-group input {
+    width: 100%;
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+.btn {
+    width: 100%;
+    padding: 10px;
+    /* Login button color (Pink/Red) */
+    background-color: #ff6b81; 
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.btn:hover {
+    /* Login button hover color (Darker Red) */
+    background-color: #ff4757; 
+}
+.switch-link {
+    margin-top: 1rem;
+    color: #444;
+}
+.switch-link a {
+    /* Login link color (Red) */
+    color: #ff4757; 
+    text-decoration: none;
+}
+.flash {
+    /* Login flash message color (Light Pink background, Red text) */
+    background: #ffe6e6; 
+    color: #b30000;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+</style>
+{% endblock %}

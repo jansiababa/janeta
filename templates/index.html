@@ -1,0 +1,240 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    {# LEFT BANNER (Text Content) #}
+    <div class="hero-left">
+        <h2>Welcome to Click & Chic</h2>
+        <p>Your destination for the latest fashion accessories.</p>
+    </div>
+
+    {# RIGHT BANNER (Image with Functional Button) #}
+    <div class="hero-right">
+        <img src="{{ url_for('static', filename='images/banner_new_arrivals.jpg') }}" alt="New Arrivals Banner" class="banner-image">
+        
+        <a href="{{ url_for('index', category='New Arrivals') }}" class="btn hero-btn">SHOP NEW ARRIVALS</a>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Featured Products <span class="emoji">✨</span></h2>
+    <div class="row row-cols-1 row-cols-md-4 g-4 product-grid">
+        {% for product in products %}
+        <div class="col">
+            <div class="card h-100 product-card">
+                {% if product.image_filename %}
+                <img src="{{ url_for('uploaded_file', filename=product.image_filename) }}" class="card-img-top" alt="{{ product.name }}">
+                {% else %}
+                <img src="{{ url_for('static', filename='images/placeholder.jpg') }}" class="card-img-top" alt="Placeholder">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description }}</p>
+                    <p class="card-price">₱{{ "%.2f"|format(product.price) }}</p>
+                    <div class="mt-auto">
+                        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+ 
+.navbar, .header { 
+    /* Deep Forest Green - Matches the elegant scheme buttons */
+    background-color: #4b655f !important; 
+    border-bottom: 2px solid #b59458; /* Muted Brass accent line at the bottom */
+}
+
+/* Ensures all text and links inside the navbar are light and visible */
+.navbar a, .navbar-brand, .header a {
+    color: #f7f3e8 !important; /* Cream text for the logo and links */
+}
+
+.navbar a:hover, .header a:hover {
+    color: #b59458 !important; /* Muted Brass accent on hover */
+}
+/* Overall Body Background - Elegant Soft Cream */
+body {
+    background-color: #f7f3e8; /* Soft Cream/Pale Beige */
+}
+
+/* Basic styling for the hero section */
+.hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px;
+    /* Hero Section Background - Muted Sage Green */
+    background-color: #a2b9a7; 
+    margin-bottom: 30px;
+    min-height: 500px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.hero-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Hero Left Background - White or Cream for high contrast */
+    background-color: #ffffff; 
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.hero-left h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.hero-left p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.hero-right {
+    flex: 2;
+    position: relative;
+    text-align: center;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-right .banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+}
+
+.hero-right .hero-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    /* Button color - Deep Forest Green/Slate */
+    background-color: #4b655f; 
+    border-color: #4b655f;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+    white-space: nowrap;
+}
+
+.hero-right .hero-btn:hover {
+    background-color: #3a4c47; /* Darker green on hover */
+    border-color: #3a4c47;
+}
+
+/* Featured Products Section Container */
+.container.my-5 {
+    background-color: #ffffff; /* Keep content area white for readability */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Existing product grid styling remains */
+.product-grid {
+    padding: 20px 0;
+}
+
+.product-card {
+    /* Subtle border in soft green */
+    border: 1px solid #c8d8cc; 
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+    background-color: #fff; /* Ensure card background is white */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-card .card-body {
+    padding: 15px;
+}
+
+.product-card .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.product-card .card-text {
+    font-size: 0.9rem;
+    color: #666;
+    flex-grow: 1;
+}
+
+.product-card .card-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    /* Price color - Muted Brass/Gold accent */
+    color: #b59458; 
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    /* Button color - Deep Forest Green */
+    background-color: #4b655f; 
+    border-color: #4b655f;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #3a4c47;
+    border-color: #3a4c47;
+}
+
+.emoji {
+    font-size: 1.5rem;
+    vertical-align: middle;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        flex-direction: column;
+        min-height: auto;
+    }
+    .hero-left, .hero-right {
+        flex: none;
+        width: 100%;
+        margin-bottom: 20px;
+        min-height: 250px;
+    }
+}
+</style>
+{% endblock %}

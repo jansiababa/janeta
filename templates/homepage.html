@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Click & Chic</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+        }
+
+        .hero-container {
+            display: flex;
+            background: #1e3a4c;
+            padding: 40px;
+            height: 500px;
+            color: white;
+        }
+
+        .hero-left, .hero-right {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-left img, .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .overlay-text {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+        }
+
+        .overlay-text h1 {
+            margin: 0;
+            font-size: 48px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .overlay-text p {
+            max-width: 280px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .cta-box {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            background: white;
+            color: #1e3a4c;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+
+        .frame-wrap {
+            background: #c44e4e;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="frame-wrap">
+    <div class="hero-container">
+
+        <div class="hero-left">
+            <img src="image_494747.png" alt="Fashion Image" />
+            <div class="overlay-text">
+                <h1>Beyond<br>Borders</h1>
+                <p>fashion agency's digital runway, where style and sophistication converge to create an unforgettable experience.</p>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <img src="banner2.jpg" alt="Runway" />
+            <div class="cta-box">SEE WHAT'S NEW</div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
